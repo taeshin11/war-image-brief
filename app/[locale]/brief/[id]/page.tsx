@@ -27,9 +27,9 @@ export async function generateStaticParams() {
 }
 
 const credibilityStyles: Record<string, string> = {
-  verified: 'bg-green-100 text-green-800 border-green-200',
-  likely: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-  unconfirmed: 'bg-gray-100 text-gray-700 border-gray-200',
+  verified: 'bg-green-500/10 text-green-600 ring-1 ring-inset ring-green-500/20',
+  likely: 'bg-yellow-500/10 text-yellow-700 ring-1 ring-inset ring-yellow-500/20',
+  unconfirmed: 'bg-slate-500/10 text-slate-600 ring-1 ring-inset ring-slate-500/20',
 }
 
 export default async function BriefPage({ params }: { params: Promise<{ id: string; locale: string }> }) {
@@ -39,54 +39,66 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
   if (!brief) notFound()
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <div className="flex items-center gap-2">
-        <Link href={`/${locale}`} className="text-blue-600 hover:underline text-sm">Home</Link>
-        <span className="text-gray-400">/</span>
-        <Link href={`/${locale}/conflict/${brief.conflict_slug}`} className="text-blue-600 hover:underline text-sm">{brief.conflict}</Link>
-        <span className="text-gray-400">/</span>
-        <span className="text-sm text-gray-500 truncate max-w-xs">{brief.title}</span>
+    <div className="max-w-3xl mx-auto px-4 py-12">
+      <div className="flex items-center gap-2 mb-6 text-sm text-slate-500">
+        <Link href={`/${locale}`} className="hover:text-indigo-600 transition-colors">Home</Link>
+        <span>›</span>
+        <Link href={`/${locale}/conflict/${brief.conflict_slug}`} className="hover:text-indigo-600 transition-colors">{brief.conflict}</Link>
+        <span>›</span>
+        <span className="text-slate-400 truncate max-w-xs">{brief.title}</span>
       </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm text-gray-500">{brief.date}</span>
-          <span className={`text-sm font-medium px-3 py-1 rounded-full border ${credibilityStyles[brief.credibility] || 'bg-gray-100 text-gray-600'}`}>
+      <div className="mb-6">
+        <div className="flex items-center gap-2 flex-wrap mb-3">
+          <span className="text-slate-400 text-sm">{brief.date}</span>
+          <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${credibilityStyles[brief.credibility] || credibilityStyles.unconfirmed}`}>
             {brief.credibility}
           </span>
-          <span className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full">{brief.event_type.replace(/-/g, ' ')}</span>
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 ring-1 ring-inset ring-indigo-500/20 capitalize">
+            {brief.event_type.replace(/-/g, ' ')}
+          </span>
         </div>
-        <h1 className="text-2xl font-bold text-gray-900">{brief.title}</h1>
-        <p className="text-gray-500 text-sm">{brief.location} ({brief.coordinates.lat.toFixed(2)}, {brief.coordinates.lng.toFixed(2)})</p>
+        <h1 className="text-2xl font-extrabold text-slate-900 mb-2">{brief.title}</h1>
+        <p className="text-slate-500 text-sm">📍 {brief.location} ({brief.coordinates.lat.toFixed(2)}, {brief.coordinates.lng.toFixed(2)})</p>
       </div>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-700">
-        No imagery is displayed on this page. The links below point to external satellite imagery platforms.
+      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-700 mb-6">
+        <strong>No imagery displayed.</strong> The links below point to external satellite imagery platforms.
       </div>
 
-      <p className="text-gray-700 leading-relaxed">{brief.description}</p>
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-6">
+        <p className="text-slate-700 leading-relaxed">{brief.description}</p>
+      </div>
 
-      <div className="space-y-3">
-        <h2 className="text-lg font-semibold text-gray-800">Satellite Sources ({brief.satellite_sources.length})</h2>
-        {brief.satellite_sources.map((s, i) => <SourceLink key={i} source={s} />)}
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-6">
+        <h2 className="font-bold text-slate-900 mb-4">Satellite Sources ({brief.satellite_sources.length})</h2>
+        <div className="space-y-3">
+          {brief.satellite_sources.map((s, i) => <SourceLink key={i} source={s} />)}
+        </div>
       </div>
 
       {brief.verified_by.length > 0 && (
-        <div>
-          <h3 className="text-sm font-semibold text-gray-700 mb-2">Verified/Reported By</h3>
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 mb-6">
+          <h3 className="font-bold text-slate-800 text-sm mb-3">Verified / Reported By</h3>
           <div className="flex flex-wrap gap-2">
-            {brief.verified_by.map(v => <span key={v} className="bg-green-50 text-green-700 text-xs px-2 py-1 rounded-full border border-green-200">{v}</span>)}
+            {brief.verified_by.map(v => (
+              <span key={v} className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-500/10 text-green-600 ring-1 ring-inset ring-green-500/20">{v}</span>
+            ))}
           </div>
         </div>
       )}
 
-      <div className="flex flex-wrap gap-1">
-        {brief.tags.map(t => <span key={t} className="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded">#{t}</span>)}
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        {brief.tags.map(t => (
+          <span key={t} className="bg-slate-100 text-slate-600 text-xs px-2.5 py-0.5 rounded-full">#{t}</span>
+        ))}
       </div>
 
-      <p className="text-xs text-gray-400">Last updated: {brief.last_updated}</p>
+      <p className="text-xs text-slate-400 mb-6">Last updated: {brief.last_updated}</p>
 
-      <Link href={`/${locale}`} className="inline-block text-blue-600 hover:underline text-sm">← Back to all briefs</Link>
+      <Link href={`/${locale}`} className="text-indigo-600 hover:text-indigo-700 text-sm font-semibold transition-colors">
+        ← Back to all briefs
+      </Link>
     </div>
   )
 }

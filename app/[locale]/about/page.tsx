@@ -1,57 +1,49 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
-export default function AboutPage({ params: _params }: { params: Promise<{ locale: string }> }) {
+export const metadata: Metadata = {
+  title: 'About Us',
+  description: 'Learn about War Image Brief — our mission, methodology, and commitment to transparent conflict intelligence.',
+  keywords: 'war OSINT, conflict imagery, military OSINT, open source intelligence, conflict verification, satellite imagery, about us, conflict intelligence',
+}
+
+export default function AboutPage() {
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
-      <h1 className="text-3xl font-bold text-gray-900">About War Image Brief</h1>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-red-700">No-Image Policy</h2>
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <p className="text-red-800 font-medium">This site does not host, display, or serve any satellite imagery or photographs.</p>
-          <p className="text-red-700 text-sm mt-2">
-            All satellite imagery links point to external platforms (Sentinel Hub, Planet Labs, UNOSAT, etc.).
-            War Image Brief provides structured text briefs and links only.
-          </p>
+    <main className="bg-slate-50 min-h-screen">
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <nav className="text-sm text-slate-500 mb-8">
+          <Link href="/" className="hover:text-slate-700">Home</Link>
+          <span className="mx-2">/</span>
+          <span>About Us</span>
+        </nav>
+        <h1 className="text-4xl font-bold text-slate-900 mb-4">About War Image Brief</h1>
+        <p className="text-xl text-slate-600 mb-10 leading-relaxed">OSINT-verified image intelligence briefs from active conflict zones for researchers and journalists</p>
+        <div className="space-y-8">
+          <section className="bg-white rounded-2xl border border-slate-100 p-6">
+            <h2 className="text-2xl font-semibold text-slate-800 mb-4">Our Mission</h2>
+            <p className="text-slate-600 leading-relaxed mb-4">War Image Brief was built on the conviction that access to timely, accurate conflict intelligence should not be limited to governments, think tanks, or expensive subscription services. We believe journalists, researchers, policy analysts, students, and engaged citizens deserve quality information to understand the world&apos;s most pressing security challenges.</p>
+            <p className="text-slate-600 leading-relaxed">In a world where armed conflicts shape economies, displace populations, and determine history&apos;s course, we are committed to making conflict data accessible, transparent, and useful for everyone.</p>
+          </section>
+          <section className="bg-white rounded-2xl border border-slate-100 p-6">
+            <h2 className="text-2xl font-semibold text-slate-800 mb-4">What We Track</h2>
+            <p className="text-slate-600 leading-relaxed mb-4">War Image Brief provides OSINT-verified image intelligence briefs from active conflict zones for researchers and journalists. Our platform aggregates, verifies, and presents data in a format designed for clarity, so users can quickly understand the current situation and track changes over time.</p>
+            <p className="text-slate-600 leading-relaxed">We cover active conflicts across multiple regions, providing visualizations, timelines, and analysis that contextualizes data within broader geopolitical realities.</p>
+          </section>
+          <section className="bg-white rounded-2xl border border-slate-100 p-6">
+            <h2 className="text-2xl font-semibold text-slate-800 mb-4">Data Sources &amp; Methodology</h2>
+            <p className="text-slate-600 leading-relaxed mb-4">Our data is compiled from: official government reports, United Nations agencies (OCHA, UNHCR, WFP), academic conflict databases (ACLED, SIPRI, Uppsala Conflict Data Program), verified OSINT researchers, and internationally recognized news organizations.</p>
+            <p className="text-slate-600 leading-relaxed">We prioritize source transparency and cross-reference multiple sources. Where sources disagree, we present the range of estimates rather than a single contested figure.</p>
+          </section>
+          <section className="bg-white rounded-2xl border border-slate-100 p-6">
+            <h2 className="text-2xl font-semibold text-slate-800 mb-4">Why This Matters</h2>
+            <p className="text-slate-600 leading-relaxed">Conflict data is inherently sensitive and contested. We strive to present information in a factual, non-partisan manner — to support informed discussion, humanitarian response, and evidence-based policy. The data we track represents real human lives, and that responsibility guides everything we do.</p>
+          </section>
+          <section className="bg-white rounded-2xl border border-slate-100 p-6">
+            <h2 className="text-xl font-semibold text-slate-800 mb-3">Contact Us</h2>
+            <p className="text-slate-600">For inquiries, corrections, or partnership opportunities: <strong>contact@war-image-brief.vercel.app</strong></p>
+          </section>
         </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-gray-800">What We Do</h2>
-        <p className="text-gray-700">
-          War Image Brief curates OSINT satellite imagery analysis into structured text briefs.
-          Each brief describes what analysts have observed, links to the source imagery platforms,
-          and rates the credibility of the assessment.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-gray-800">Credibility Ratings</h2>
-        <div className="space-y-2">
-          <div className="flex items-start gap-3">
-            <span className="shrink-0 bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">Verified</span>
-            <p className="text-sm text-gray-600">Confirmed by multiple independent sources including official statements or multiple OSINT analysts.</p>
-          </div>
-          <div className="flex items-start gap-3">
-            <span className="shrink-0 bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded-full">Likely</span>
-            <p className="text-sm text-gray-600">Reported by credible OSINT analysts but not independently confirmed. High probability based on available evidence.</p>
-          </div>
-          <div className="flex items-start gap-3">
-            <span className="shrink-0 bg-gray-100 text-gray-700 text-xs font-medium px-2 py-1 rounded-full">Unconfirmed</span>
-            <p className="text-sm text-gray-600">Based on single source or preliminary analysis. Should be treated as unverified intelligence.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-gray-800">Methodology</h2>
-        <p className="text-gray-600 text-sm">
-          Briefs are compiled from publicly available OSINT analysis, official statements, and open satellite imagery platforms.
-          We do not conduct original satellite analysis. Sources include Bellingcat, ISW, UNOSAT, ACLED, and academic institutions.
-        </p>
-      </section>
-
-      <Link href="/" className="inline-block text-blue-600 hover:underline">← Back to briefs</Link>
-    </div>
+      </div>
+    </main>
   )
 }

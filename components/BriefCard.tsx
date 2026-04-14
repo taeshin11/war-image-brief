@@ -16,59 +16,62 @@ interface Brief {
   last_updated: string
 }
 
-const credibilityStyles: Record<string, string> = {
-  verified: 'bg-green-100 text-green-800',
-  likely: 'bg-yellow-100 text-yellow-800',
-  unconfirmed: 'bg-gray-100 text-gray-700',
+const credibilityBadge: Record<string, string> = {
+  verified: 'bg-green-500/10 text-green-600 ring-1 ring-inset ring-green-500/20',
+  likely: 'bg-yellow-500/10 text-yellow-700 ring-1 ring-inset ring-yellow-500/20',
+  unconfirmed: 'bg-slate-500/10 text-slate-600 ring-1 ring-inset ring-slate-500/20',
 }
 
-const eventTypeColors: Record<string, string> = {
-  'infrastructure-damage': 'bg-red-100 text-red-700',
-  'military-buildup': 'bg-blue-100 text-blue-700',
-  'displacement': 'bg-orange-100 text-orange-700',
-  'maritime': 'bg-cyan-100 text-cyan-700',
-  'airfield': 'bg-purple-100 text-purple-700',
+const eventTypeBadge: Record<string, string> = {
+  'infrastructure-damage': 'bg-red-500/10 text-red-600 ring-1 ring-inset ring-red-500/20',
+  'military-buildup': 'bg-blue-500/10 text-blue-600 ring-1 ring-inset ring-blue-500/20',
+  'displacement': 'bg-orange-500/10 text-orange-600 ring-1 ring-inset ring-orange-500/20',
+  'maritime': 'bg-cyan-500/10 text-cyan-600 ring-1 ring-inset ring-cyan-500/20',
+  'airfield': 'bg-purple-500/10 text-purple-600 ring-1 ring-inset ring-purple-500/20',
 }
 
-const conflictColors: Record<string, string> = {
-  'ukraine-russia': 'bg-blue-600',
-  'israel-hamas': 'bg-red-600',
-  'israel-hezbollah': 'bg-rose-600',
-  'sudan': 'bg-yellow-600',
-  'myanmar': 'bg-orange-600',
-  'yemen': 'bg-green-600',
-  'china-taiwan': 'bg-purple-600',
-  'iran-israel': 'bg-indigo-600',
-  'ethiopia': 'bg-teal-600',
+const conflictBadge: Record<string, string> = {
+  'ukraine-russia': 'bg-blue-600/10 text-blue-700 ring-1 ring-inset ring-blue-600/20',
+  'israel-hamas': 'bg-red-600/10 text-red-700 ring-1 ring-inset ring-red-600/20',
+  'israel-hezbollah': 'bg-rose-600/10 text-rose-700 ring-1 ring-inset ring-rose-600/20',
+  'sudan': 'bg-yellow-600/10 text-yellow-700 ring-1 ring-inset ring-yellow-600/20',
+  'myanmar': 'bg-orange-600/10 text-orange-700 ring-1 ring-inset ring-orange-600/20',
+  'yemen': 'bg-green-600/10 text-green-700 ring-1 ring-inset ring-green-600/20',
 }
 
 export default function BriefCard({ brief, locale }: { brief: Brief; locale: string }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow space-y-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs text-gray-400">{brief.date}</span>
-            <span className={`text-xs font-medium text-white px-2 py-0.5 rounded-full ${conflictColors[brief.conflict_slug] || 'bg-gray-500'}`}>
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-5 group">
+      <div className="flex items-start justify-between mb-3">
+        <div className="flex-1 mr-3">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${conflictBadge[brief.conflict_slug] || 'bg-slate-500/10 text-slate-600 ring-1 ring-inset ring-slate-500/20'}`}>
               {brief.conflict}
             </span>
+            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${eventTypeBadge[brief.event_type] || 'bg-slate-500/10 text-slate-600 ring-1 ring-inset ring-slate-500/20'}`}>
+              {brief.event_type.replace(/-/g, ' ')}
+            </span>
           </div>
-          <h3 className="font-semibold text-gray-900 text-sm leading-snug">{brief.title}</h3>
-          <p className="text-xs text-gray-500 mt-0.5">{brief.location}</p>
+          <h3 className="font-bold text-slate-900 group-hover:text-indigo-700 transition-colors leading-snug">{brief.title}</h3>
         </div>
-        <div className="flex flex-col gap-1 items-end shrink-0">
-          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${credibilityStyles[brief.credibility] || 'bg-gray-100 text-gray-600'}`}>
-            {brief.credibility}
-          </span>
-          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${eventTypeColors[brief.event_type] || 'bg-gray-100 text-gray-600'}`}>
-            {brief.event_type.replace(/-/g, ' ')}
-          </span>
-        </div>
+        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 ${credibilityBadge[brief.credibility] || credibilityBadge.unconfirmed}`}>
+          {brief.credibility}
+        </span>
       </div>
-      <p className="text-xs text-gray-600 line-clamp-3">{brief.description}</p>
+
+      <div className="flex items-center gap-2 text-xs text-slate-500 mb-3">
+        <span>📍 {brief.location}</span>
+        <span>·</span>
+        <span>{brief.date}</span>
+      </div>
+
+      <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">{brief.description}</p>
+
       <div className="flex items-center justify-between">
-        <span className="text-xs text-blue-600">{brief.satellite_sources.length} satellite source{brief.satellite_sources.length !== 1 ? 's' : ''}</span>
-        <Link href={`/${locale}/brief/${brief.id}`} className="text-xs font-medium text-blue-600 hover:text-blue-800">
+        <span className="text-xs text-slate-500 flex items-center gap-1">
+          🛰 <span className="font-semibold">{brief.satellite_sources?.length || 0}</span> satellite source{brief.satellite_sources?.length !== 1 ? 's' : ''}
+        </span>
+        <Link href={`/${locale}/brief/${brief.id}`} className="text-indigo-600 text-xs font-bold hover:text-indigo-700 group-hover:underline transition-colors">
           View Brief →
         </Link>
       </div>
