@@ -1,0 +1,8 @@
+{
+  "site": { "title": "War Image Brief", "description": "OSINT satellite imagery index - structured briefs with links to public satellite sources" },
+  "nav": { "home": "Home", "about": "About" },
+  "home": { "heading": "OSINT Satellite Image Briefs", "subheading": "Structured intelligence briefs linking to public satellite imagery sources. No images hosted." },
+  "brief": { "sources": "Satellite Sources", "credibility": "Credibility", "eventType": "Event Type", "location": "Location", "verified": "Verified", "likely": "Likely", "unconfirmed": "Unconfirmed" },
+  "about": { "title": "About War Image Brief", "policy": "No-Image Policy" },
+  "footer": { "disclaimer": "No images are hosted. External links only. For research purposes." }
+}
