@@ -1,7 +1,12 @@
+'use client'
+import { useEffect } from 'react'
+
 export default function AdMobileSticky() {
-  return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 flex justify-center md:hidden">
-      <div className="w-[320px] h-[50px] bg-gray-200 flex items-center justify-center text-gray-400 text-sm">320×50 Advertisement</div>
-    </div>
-  )
+  useEffect(() => {
+    const s = document.createElement('script')
+    s.src = 'https://pl29155484.profitablecpmratenetwork.com/ba/93/cf/ba93cf67635144b15bb3120b4a71c493.js'
+    s.async = true
+    document.head.appendChild(s)
+  }, [])
+  return null
 }
